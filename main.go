@@ -1,34 +1,22 @@
 package main
 
 import (
-	"embed"
+	"fmt"
+	"os"
 
-	"github.com/wailsapp/wails/v2"
-	"github.com/wailsapp/wails/v2/pkg/options"
-	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
+	"ncp-lb-monitor/tui"
 )
-
-//go:embed all:frontend/dist
-var assets embed.FS
 
 func main() {
 	app := NewApp()
+	if err := app.Init(); err != nil {
+		fmt.Fprintf(os.Stderr, "초기화 실패: %v\n", err)
+		os.Exit(1)
+	}
 
-	err := wails.Run(&options.App{
-		Title:  "ncp-lb-monitor",
-		Width:  1024,
-		Height: 920,
-		AssetServer: &assetserver.Options{
-			Assets: assets,
-		},
-		BackgroundColour: &options.RGBA{R: 27, G: 38, B: 54, A: 1},
-		OnStartup:        app.startup,
-		Bind: []interface{}{
-			app,
-		},
-	})
-
-	if err != nil {
-		println("Error:", err.Error())
+	tuiApp := tui.NewTUIApp(app)
+	if err := tuiApp.Run(); err != nil {
+		fmt.Fprintf(os.Stderr, "앱 실행 실패: %v\n", err)
+		os.Exit(1)
 	}
 }

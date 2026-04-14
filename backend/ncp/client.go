@@ -46,8 +46,6 @@ func (c *Client) request(method, path string, result interface{}) error {
 
 	url := BaseURL + path
 
-	fmt.Printf("[DEBUG] API 호출: %s %s\n", method, url)
-
 	req, err := http.NewRequest(method, url, nil)
 	if err != nil {
 		return fmt.Errorf("요청 생성 실패: %w", err)
@@ -72,10 +70,6 @@ func (c *Client) request(method, path string, result interface{}) error {
 
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("API 요청 실패 (status: %d): %s", resp.StatusCode, string(body))
-	}
-
-	if len(path) > 30 && path[:31] == "/vloadbalancer/v2/getTargetList" {
-		fmt.Printf("[DEBUG] getTargetList 전체 응답:\n%s\n", string(body))
 	}
 
 	if err := xml.Unmarshal(body, result); err != nil {
