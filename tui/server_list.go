@@ -189,7 +189,7 @@ func (v *ServerListView) StopMonitoring() {
 func (v *ServerListView) render() {
 	v.table.Clear()
 
-	headers := []string{"#", "서버명", "IP", "포트", "상태", "마지막 체크"}
+	headers := []string{"#", "서버명", "IP", "상태", "마지막 체크"}
 	for col, h := range headers {
 		cell := tview.NewTableCell(h).
 			SetTextColor(tcell.ColorYellow).
@@ -222,9 +222,8 @@ func (v *ServerListView) render() {
 		v.table.SetCell(row, 0, tview.NewTableCell(fmt.Sprintf("%d", row)).SetTextColor(tcell.ColorDarkGray).SetExpansion(0))
 		v.table.SetCell(row, 1, tview.NewTableCell(srv.TargetName).SetTextColor(tcell.ColorWhite).SetExpansion(1))
 		v.table.SetCell(row, 2, tview.NewTableCell(srv.TargetIp).SetExpansion(1))
-		v.table.SetCell(row, 3, tview.NewTableCell(fmt.Sprintf("%d", srv.TargetPort)).SetExpansion(1))
-		v.table.SetCell(row, 4, tview.NewTableCell(statusText).SetTextColor(statusColor).SetExpansion(1))
-		v.table.SetCell(row, 5, tview.NewTableCell(lastChecked).SetTextColor(tcell.ColorDarkGray).SetExpansion(1))
+		v.table.SetCell(row, 3, tview.NewTableCell(statusText).SetTextColor(statusColor).SetExpansion(1))
+		v.table.SetCell(row, 4, tview.NewTableCell(lastChecked).SetTextColor(tcell.ColorDarkGray).SetExpansion(1))
 	}
 
 	if len(v.servers) > 0 {
