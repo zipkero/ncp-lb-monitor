@@ -21,6 +21,9 @@ type Client struct {
 	secretKey  string
 	region     string
 	httpClient *http.Client
+
+	// OnRequest는 API 호출 완료 시 호출되는 콜백 (경로, 소요시간)
+	OnRequest func(path string, duration time.Duration)
 }
 
 func NewClient(accessKey, secretKey, region string) *Client {
@@ -57,7 +60,12 @@ func (c *Client) request(method, path string, result interface{}) error {
 	req.Header.Set("x-ncp-apigw-signature-v2", signature)
 	req.Header.Set("Content-Type", "application/json")
 
+	start := time.Now()
 	resp, err := c.httpClient.Do(req)
+	elapsed := time.Since(start)
+	if c.OnRequest != nil {
+		c.OnRequest(path, elapsed)
+	}
 	if err != nil {
 		return fmt.Errorf("요청 실행 실패: %w", err)
 	}

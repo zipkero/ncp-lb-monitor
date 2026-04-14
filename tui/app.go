@@ -80,6 +80,10 @@ func (t *TUIApp) QueueUpdateDraw(f func()) {
 	t.app.QueueUpdateDraw(f)
 }
 
+func (t *TUIApp) AddLog(logType, message string) {
+	t.console.AddLog(logType, message)
+}
+
 func (t *TUIApp) ShowLBList() {
 	t.pages.SwitchToPage("lb")
 }
